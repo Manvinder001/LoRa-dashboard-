@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>LoRa Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <h1>LoRa Monitoring Dashboard</h1>
+
+    <div class="node-container">
+        <div class="card">
+            <h2>Node 1</h2>
+            <p>
+                <span class="online-dot"></span>
+                ONLINE
+            </p>
+            <p>Temperature: {{ nodes.node1.temp }} °C</p>
+            <p>Humidity: {{ nodes.node1.humidity }} %</p>
+            <p>Light: {{ nodes.node1.light }} Lux</p>
+
+            <p class="good-rssi">RSSI: {{ nodes.node1.rssi }} dBm</p>
+            <p>PDR: {{ nodes.node1.pdr }} %</p>
+            <p>Packet Loss: {{ nodes.node1.packet_loss }} %</p>
+            <p>Latency: {{ nodes.node1.latency }} ms</p>
+        </div>
+        <div class="card">
+            <h2>Node 2</h2>
+            <p>
+                <span class="online-dot"></span>
+                ONLINE
+            </p>
+            <p>Temperature: {{ nodes.node2.temp }} °C</p>
+            <p>Humidity: {{ nodes.node2.humidity }} %</p>
+            <p>Light: {{ nodes.node2.light }} Lux</p>
+
+            <p class="good-rssi">RSSI: {{ nodes.node2.rssi }} dBm</p>
+            <p>PDR: {{ nodes.node2.pdr }} %</p>
+            <p>Packet Loss: {{ nodes.node2.packet_loss }} %</p>
+            <p>Latency: {{ nodes.node2.latency }} ms</p>
+        </div>
+        <div class="card">
+            <h2>Node 3</h2>
+            <p>
+                <span class="online-dot"></span>
+                ONLINE
+            </p>
+            <p>Temperature: {{ nodes.node3.temp }} °C</p>
+            <p>Humidity: {{ nodes.node3.humidity }} %</p>
+            <p>Light: {{ nodes.node3.light }} Lux</p>
+
+            <p class="good-rssi">RSSI: {{ nodes.node3.rssi }} dBm</p>
+            <p>PDR: {{ nodes.node3.pdr }} %</p>
+            <p>Packet Loss: {{ nodes.node3.packet_loss }} %</p>
+            <p>Latency: {{ nodes.node3.latency }} ms</p>
+        </div>
+    </div>
+    <div class="network-container">
+        <div class="card">
+            <h2>Network Analysis</h2>
+            <p class="good-rssi">Average RSSI: -72 dBm</p>
+            <p>PDR: 98%</p>
+            <p>Packet Loss: 2%</p>
+            <p>Latency: 45 ms</p>
+        </div>
+    </div>
+
+    <div class="graphs-container">
+        <div class="graph-container">
+            <h3>Temperature Trend</h3>
+
+            <canvas id="tempChart"></canvas>
+        </div>
+        <div class="graph-container">
+            <h3>RSSI Trend</h3>
+            <canvas id="rssiChart"></canvas>
+        </div>
+    </div>
+
+    <hr>
+    <p>
+        ECE Summer Training Project
+        <br>
+        Multi Node LoRa Environmental Monitoring Network with Communication Performance Analysis
+    </p>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
