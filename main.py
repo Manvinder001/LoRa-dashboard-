@@ -1,8 +1,9 @@
 from fastapi import FastAPI, Request, WebSocket
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.websockets import WebSocketDisconnect
 import asyncio
-import random
+import serial
 
 app = FastAPI()
 
@@ -12,36 +13,36 @@ templates = Jinja2Templates(directory="templates")
 
 sensor_data = {
     "node1": {
-        "temp": 29.5,
-        "humidity": 65,
-        "light": 420,
-        "rssi": -72,
-        "pdr": 98,
-        "snr": 10,
-        "packet_loss": 2,
-        "latency": 45
+        "temp": 0,
+        "humidity": 0,
+        "light": 0,
+        "rssi": 0,
+        "pdr": 0,
+        "snr": 0,
+        "packet_loss": 0,
+        "latency": 0
     },
 
     "node2": {
-        "temp": 30.1,
-        "humidity": 62,
-        "light": 510,
-        "rssi": -75,
-        "pdr": 97,
-        "snr": 10,
-        "packet_loss": 3,
-        "latency": 50
+        "temp": 0,
+        "humidity": 0,
+        "light": 0,
+        "rssi": 0,
+        "pdr": 0,
+        "snr": 0,
+        "packet_loss": 0,
+        "latency": 0
     },
 
     "node3": {
-        "temp": 28.8,
-        "humidity": 68,
-        "light": 350,
-        "rssi": -70,
-        "pdr": 99,
-        "snr": 10,
-        "packet_loss": 1,
-        "latency": 42
+        "temp": 0,
+        "humidity": 0,
+        "light": 0,
+        "rssi": 0,
+        "pdr": 0,
+        "snr": 0,
+        "packet_loss": 0,
+        "latency": 0
     }
 }
 
@@ -58,22 +59,53 @@ async def dashboard(request: Request):
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
     await websocket.accept()
+    try:
+        while True:
+            await websocket.send_json(sensor_data)
+            await asyncio.sleep(2)
+    except (WebSocketDisconnect, Exception):
+        print("WebSocket Closed")
+
+
+def update_sensor_data(
+    node,
+    temp,
+    humidity,
+    light,
+    rssi,
+    snr,
+    pdr,
+    packet_loss,
+    latency
+):
+    sensor_data[node]["temp"] = temp
+    sensor_data[node]["humidity"] = humidity
+    sensor_data[node]["light"] = light
+    sensor_data[node]["rssi"] = rssi
+    sensor_data[node]["snr"] = snr
+    sensor_data[node]["pdr"] = pdr
+    sensor_data[node]["packet_loss"] = packet_loss
+    sensor_data[node]["latency"] = latency
+
+try:
+    ser = serial.Serial("COM3", 115200)
+except:
+    print("EsP32 not connected")
+
+def read_serial():
     while True:
-        data ={
-            "node1": {
-                "temp": random.randint(25, 35),
-                "rssi": random.randint(-85, -65)
-            },
+        line = ser.readline().decode().strip()
+        parts = line.split(",")
+        node = "node" + parts[0]
 
-            "node2": {
-                "temp": random.randint(25, 35),
-                "rssi": random.randint(-85, -65)
-            },
-
-            "node3": {
-                "temp": random.randint(25, 35),
-                "rssi": random.randint(-85, -65)
-            }
-        }
-        await websocket.send_json(data)
-        await asyncio.sleep(2)
+        update_sensor_data(
+            node,
+            float(parts[1]),
+            float(parts[2]),
+            float(parts[3]),
+            int(parts[4]),
+            float(parts[5]),
+            float(parts[6]),
+            float(parts[7]),
+            float(parts[8])
+        )

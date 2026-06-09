@@ -13,59 +13,64 @@
         <div class="card">
             <h2>Node 1</h2>
             <p>
-                <span class="online-dot"></span>
-                ONLINE
+                <span class="online-dot" id="dot1"></span>
+                <span id="status1">ONLINE</span>
             </p>
-            <p>Temperature: <span id="temp1">29</span> °C</p>
-            <p>Humidity: {{ nodes.node1.humidity }} %</p>
-            <p>Light: {{ nodes.node1.light }} Lux</p>
+            <p>Last Update: <span id="lastUpdate1">--:--:--</span></p>
+            <p>Temperature: <span id="temp1">0</span> °C</p>
+            <p>Humidity: <span id="humidity1">0</span> %</p>
+            <p>Light: <span id="light1">0</span> Lux</p>
 
             <p class="good-rssi">RSSI: <span id="rssi1">-72</span> dBm</p>
-            <p>PDR: {{ nodes.node1.pdr }} %</p>
-            <p>SNR: {{ nodes.node1.snr }} %</p>
-            <p>Packet Loss: {{ nodes.node1.packet_loss }} %</p>
-            <p>Latency: {{ nodes.node1.latency }} ms</p>
+            <p>PDR: <span id="pdr1">0</span> %</p>
+            <p>SNR: <span id="snr1">0</span> dB</p>
+            <p>Packet Loss: <span id="packetloss1">0</span> %</p>
+            <p>Latency: <span id="latency1">0</span> ms</p>
         </div>
         <div class="card">
             <h2>Node 2</h2>
             <p>
-                <span class="online-dot"></span>
-                ONLINE
+                <span class="online-dot" id="dot2"></span>
+                <span id="status2">ONLINE</span>
             </p>
-            <p>Temperature: <span id="temp2">29</span> °C</p>
-            <p>Humidity: {{ nodes.node2.humidity }} %</p>
-            <p>Light: {{ nodes.node2.light }} Lux</p>
+            <p>Last Update: <span id="lastUpdate2">--:--:--</span></p>
+            <p>Temperature: <span id="temp2">0</span> °C</p>
+            <p>Humidity: <span id="humidity2">0</span> %</p>
+            <p>Light: <span id="light2">0</span> Lux</p>
 
             <p class="good-rssi">RSSI: <span id="rssi2">-72</span> dBm</p>
-            <p>PDR: {{ nodes.node2.pdr }} %</p>
-            <p>SNR: {{ nodes.node2.snr }} %</p>
-            <p>Packet Loss: {{ nodes.node2.packet_loss }} %</p>
-            <p>Latency: {{ nodes.node2.latency }} ms</p>
+            <p>PDR: <span id="pdr2">0</span> %</p>
+            <p>SNR: <span id="snr2">0</span> dB</p>
+            <p>Packet Loss: <span id="packetloss2">0</span> %</p>
+            <p>Latency: <span id="latency2">0</span> ms</p>
         </div>
         <div class="card">
             <h2>Node 3</h2>
             <p>
-                <span class="online-dot"></span>
-                ONLINE
+                <span class="online-dot" id="dot3"></span>
+                <span id="status3">ONLINE</span>
             </p>
-            <p>Temperature: <span id="temp3">29</span> °C</p>
-            <p>Humidity: {{ nodes.node3.humidity }} %</p>
-            <p>Light: {{ nodes.node3.light }} Lux</p>
+            <p>Last Update: <span id="lastUpdate3">--:--:--</span></p>
+            <p>Temperature: <span id="temp3">0</span> °C</p>
+            <p>Humidity: <span id="humidity3">0</span> %</p>
+            <p>Light: <span id="light3">0</span> Lux</p>
 
             <p class="good-rssi">RSSI: <span id="rssi3">-72</span> dBm</p>
-            <p>PDR: {{ nodes.node3.pdr }} %</p>
-            <p>SNR: {{ nodes.node3.snr }} %</p>
-            <p>Packet Loss: {{ nodes.node3.packet_loss }} %</p>
-            <p>Latency: {{ nodes.node3.latency }} ms</p>
+            <p>PDR: <span id="pdr3">0</span> %</p>
+            <p>SNR: <span id="snr3">0</span> dB</p>
+            <p>Packet Loss: <span id="packetloss3">0</span> %</p>
+            <p>Latency: <span id="latency3">0</span> ms</p>
         </div>
     </div>
     <div class="network-container">
         <div class="card">
             <h2>Network Analysis</h2>
-            <p class="good-rssi">Average RSSI: -72 dBm</p>
-            <p>PDR: 98%</p>
-            <p>Packet Loss: 2%</p>
-            <p>Latency: 45 ms</p>
+            <p class="good-rssi">Average RSSI: <span id="avgRssi">0</span> dBm</p>
+            <p>PDR: <span id="avgPdr">0</span> %</p>
+            <p>SNR: <span id="avgSnr">0</span> dB</p>
+            <p>Packet Loss: <span id="avgPacketLoss">0</span> %</p>
+            <p>Latency: <span id="avgLatency">0</span> ms</p>
+            <p>Last Network Update: <span id="networkUpdate">--:--:--</span></p>
         </div>
     </div>
 
