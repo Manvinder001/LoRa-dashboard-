@@ -1,3 +1,6 @@
+Chart.defaults.color = "#94a3b8";
+Chart.defaults.borderColor = "#252d3d";
+
 // Temperature Graph:
 const tempCtx = document.getElementById('tempChart');
 const tempChart = new Chart(tempCtx, {
@@ -109,6 +112,17 @@ socket.onmessage = function (event) {
     document.getElementById("packetloss3").innerText = data.node3.packet_loss;
     document.getElementById("latency3").innerText = data.node3.latency;
 
+    // RSSI color change:
+    const rssi1 = document.getElementById("rssi1");
+    rssi1.innerText = data.node1.rssi;
+    updateRssiColor(rssi1.parentElement, data.node1.rssi);
+    const rssi2 = document.getElementById("rssi2");
+    rssi2.innerText = data.node2.rssi;
+    updateRssiColor(rssi2.parentElement, data.node2.rssi);
+    const rssi3 = document.getElementById("rssi3");
+    rssi3.innerText = data.node3.rssi;
+    updateRssiColor(rssi3.parentElement, data.node3.rssi);
+
     const avgRssi = (data.node1.rssi + data.node2.rssi + data.node3.rssi) / 3;
     document.getElementById("avgRssi").innerText = avgRssi.toFixed(1);
     const avgPdr = (data.node1.pdr + data.node2.pdr + data.node3.pdr) / 3;
@@ -143,5 +157,22 @@ socket.onmessage = function (event) {
         rssiChart.data.datasets[2].data.shift();
     }
     rssiChart.update('none');
+}
+
+function updateRssiColor(element, value) {
+    element.classList.remove(
+        "good-rssi",
+        "medium-rssi",
+        "bad-rssi"
+    );
+    if (value > -70) {
+        element.classList.add("good-rssi");
+    }
+    else if (value > -85) {
+        element.classList.add("medium-rssi");
+    }
+    else {
+        element.classList.add("bad-rssi");
+    }
 }
 

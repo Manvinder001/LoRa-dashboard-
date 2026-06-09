@@ -1,100 +1,284 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
+ 
 <head>
-    <title>LoRa Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoRa Monitoring Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
-
+ 
 <body>
-    <h1>LoRa Monitoring Dashboard</h1>
-
-    <div class="node-container">
-        <div class="card">
-            <h2>Node 1</h2>
-            <p>
-                <span class="online-dot" id="dot1"></span>
-                <span id="status1">ONLINE</span>
-            </p>
-            <p>Last Update: <span id="lastUpdate1">--:--:--</span></p>
-            <p>Temperature: <span id="temp1">0</span> °C</p>
-            <p>Humidity: <span id="humidity1">0</span> %</p>
-            <p>Light: <span id="light1">0</span> Lux</p>
-
-            <p class="good-rssi">RSSI: <span id="rssi1">-72</span> dBm</p>
-            <p>PDR: <span id="pdr1">0</span> %</p>
-            <p>SNR: <span id="snr1">0</span> dB</p>
-            <p>Packet Loss: <span id="packetloss1">0</span> %</p>
-            <p>Latency: <span id="latency1">0</span> ms</p>
+ 
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="header-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 6c0 0 4-2 7 0s7 0 7 0 4-2 7 0"/>
+                        <path d="M1 12c0 0 4-2 7 0s7 0 7 0 4-2 7 0"/>
+                        <path d="M1 18c0 0 4-2 7 0s7 0 7 0 4-2 7 0"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>LoRa Monitoring Dashboard</h1>
+                    <p class="header-subtitle">Multi-Node Environmental Monitoring Network</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="header-badge">LIVE</span>
+            </div>
         </div>
-        <div class="card">
-            <h2>Node 2</h2>
-            <p>
-                <span class="online-dot" id="dot2"></span>
-                <span id="status2">ONLINE</span>
-            </p>
-            <p>Last Update: <span id="lastUpdate2">--:--:--</span></p>
-            <p>Temperature: <span id="temp2">0</span> °C</p>
-            <p>Humidity: <span id="humidity2">0</span> %</p>
-            <p>Light: <span id="light2">0</span> Lux</p>
-
-            <p class="good-rssi">RSSI: <span id="rssi2">-72</span> dBm</p>
-            <p>PDR: <span id="pdr2">0</span> %</p>
-            <p>SNR: <span id="snr2">0</span> dB</p>
-            <p>Packet Loss: <span id="packetloss2">0</span> %</p>
-            <p>Latency: <span id="latency2">0</span> ms</p>
+    </header>
+ 
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+ 
+        <!-- Node Cards -->
+        <section class="section">
+            <div class="section-label">Sensor Nodes</div>
+            <div class="node-container">
+ 
+                <!-- Node 1 -->
+                <div class="card node-card node-card--1">
+                    <div class="card-header">
+                        <h2>Node 1</h2>
+                        <div class="status-badge">
+                            <span class="online-dot" id="dot1"></span>
+                            <span id="status1">ONLINE</span>
+                        </div>
+                    </div>
+                    <div class="card-timestamp">Updated <span id="lastUpdate1">--:--:--</span></div>
+ 
+                    <div class="metric-group">
+                        <div class="metric-group-label">Environment</div>
+                        <div class="metric-row">
+                            <span class="metric-label">🌡Temperature</span>
+                            <span class="metric-value"><span id="temp1">0</span><span class="metric-unit"> °C</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">💧Humidity</span>
+                            <span class="metric-value"><span id="humidity1">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">☀ Light</span>
+                            <span class="metric-value"><span id="light1">0</span><span class="metric-unit"> Lux</span></span>
+                        </div>
+                    </div>
+ 
+                    <div class="metric-group">
+                        <div class="metric-group-label">RF Performance</div>
+                        <div class="metric-row">
+                            <span class="metric-label">RSSI</span>
+                            <span class="metric-value good-rssi"><span id="rssi1">-72</span><span class="metric-unit"> dBm</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">SNR</span>
+                            <span class="metric-value"><span id="snr1">0</span><span class="metric-unit"> dB</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">PDR</span>
+                            <span class="metric-value"><span id="pdr1">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Packet Loss</span>
+                            <span class="metric-value"><span id="packetloss1">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Latency</span>
+                            <span class="metric-value"><span id="latency1">0</span><span class="metric-unit"> ms</span></span>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- Node 2 -->
+                <div class="card node-card node-card--2">
+                    <div class="card-header">
+                        <h2>Node 2</h2>
+                        <div class="status-badge">
+                            <span class="online-dot" id="dot2"></span>
+                            <span id="status2">ONLINE</span>
+                        </div>
+                    </div>
+                    <div class="card-timestamp">Updated <span id="lastUpdate2">--:--:--</span></div>
+ 
+                    <div class="metric-group">
+                        <div class="metric-group-label">Environment</div>
+                        <div class="metric-row">
+                            <span class="metric-label">🌡Temperature</span>
+                            <span class="metric-value"><span id="temp2">0</span><span class="metric-unit"> °C</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">💧Humidity</span>
+                            <span class="metric-value"><span id="humidity2">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">☀ Light</span>
+                            <span class="metric-value"><span id="light2">0</span><span class="metric-unit"> Lux</span></span>
+                        </div>
+                    </div>
+ 
+                    <div class="metric-group">
+                        <div class="metric-group-label">RF Performance</div>
+                        <div class="metric-row">
+                            <span class="metric-label">RSSI</span>
+                            <span class="metric-value good-rssi"><span id="rssi2">-72</span><span class="metric-unit"> dBm</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">SNR</span>
+                            <span class="metric-value"><span id="snr2">0</span><span class="metric-unit"> dB</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">PDR</span>
+                            <span class="metric-value"><span id="pdr2">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Packet Loss</span>
+                            <span class="metric-value"><span id="packetloss2">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Latency</span>
+                            <span class="metric-value"><span id="latency2">0</span><span class="metric-unit"> ms</span></span>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- Node 3 -->
+                <div class="card node-card node-card--3">
+                    <div class="card-header">
+                        <h2>Node 3</h2>
+                        <div class="status-badge">
+                            <span class="online-dot" id="dot3"></span>
+                            <span id="status3">ONLINE</span>
+                        </div>
+                    </div>
+                    <div class="card-timestamp">Updated <span id="lastUpdate3">--:--:--</span></div>
+ 
+                    <div class="metric-group">
+                        <div class="metric-group-label">Environment</div>
+                        <div class="metric-row">
+                            <span class="metric-label">🌡Temperature</span>
+                            <span class="metric-value"><span id="temp3">0</span><span class="metric-unit"> °C</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">💧Humidity</span>
+                            <span class="metric-value"><span id="humidity3">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">☀ Light</span>
+                            <span class="metric-value"><span id="light3">0</span><span class="metric-unit"> Lux</span></span>
+                        </div>
+                    </div>
+ 
+                    <div class="metric-group">
+                        <div class="metric-group-label">RF Performance</div>
+                        <div class="metric-row">
+                            <span class="metric-label">RSSI</span>
+                            <span class="metric-value good-rssi"><span id="rssi3">-72</span><span class="metric-unit"> dBm</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">SNR</span>
+                            <span class="metric-value"><span id="snr3">0</span><span class="metric-unit"> dB</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">PDR</span>
+                            <span class="metric-value"><span id="pdr3">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Packet Loss</span>
+                            <span class="metric-value"><span id="packetloss3">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Latency</span>
+                            <span class="metric-value"><span id="latency3">0</span><span class="metric-unit"> ms</span></span>
+                        </div>
+                    </div>
+                </div>
+ 
+            </div>
+        </section>
+ 
+        <!-- Network Analysis Card -->
+        <section class="section">
+            <div class="section-label">Network Analysis</div>
+            <div class="network-container">
+                <div class="card network-card">
+                    <div class="card-header">
+                        <h2>Aggregate Network Statistics</h2>
+                        <div class="card-timestamp">Updated <span id="networkUpdate">--:--:--</span></div>
+                    </div>
+                    <div class="network-metrics">
+                        <div class="metric-row">
+                            <span class="metric-label">Avg. RSSI</span>
+                            <span class="metric-value good-rssi"><span id="avgRssi">0</span><span class="metric-unit"> dBm</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Avg. PDR</span>
+                            <span class="metric-value"><span id="avgPdr">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Avg. SNR</span>
+                            <span class="metric-value"><span id="avgSnr">0</span><span class="metric-unit"> dB</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Avg. Packet Loss</span>
+                            <span class="metric-value"><span id="avgPacketLoss">0</span><span class="metric-unit"> %</span></span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Avg. Latency</span>
+                            <span class="metric-value"><span id="avgLatency">0</span><span class="metric-unit"> ms</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- Graphs -->
+        <section class="section">
+            <div class="section-label">Trend Analysis</div>
+            <div class="graphs-container">
+                <div class="graph-container">
+                    <div class="graph-header">
+                        <h3>Temperature Trend</h3>
+                        <span class="graph-unit">°C</span>
+                    </div>
+                    <div class="graph-canvas-wrapper">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+                <div class="graph-container">
+                    <div class="graph-header">
+                        <h3>RSSI Trend</h3>
+                        <span class="graph-unit">dBm</span>
+                    </div>
+                    <div class="graph-canvas-wrapper">
+                        <canvas id="rssiChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+    </main>
+ 
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <span class="footer-tag">ECE Summer Training Project</span>
+                <span class="footer-title">Multi-Node LoRa Environmental Monitoring Network</span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-stack">FastAPI · WebSocket · Chart.js · ESP32</span>
+            </div>
         </div>
-        <div class="card">
-            <h2>Node 3</h2>
-            <p>
-                <span class="online-dot" id="dot3"></span>
-                <span id="status3">ONLINE</span>
-            </p>
-            <p>Last Update: <span id="lastUpdate3">--:--:--</span></p>
-            <p>Temperature: <span id="temp3">0</span> °C</p>
-            <p>Humidity: <span id="humidity3">0</span> %</p>
-            <p>Light: <span id="light3">0</span> Lux</p>
-
-            <p class="good-rssi">RSSI: <span id="rssi3">-72</span> dBm</p>
-            <p>PDR: <span id="pdr3">0</span> %</p>
-            <p>SNR: <span id="snr3">0</span> dB</p>
-            <p>Packet Loss: <span id="packetloss3">0</span> %</p>
-            <p>Latency: <span id="latency3">0</span> ms</p>
-        </div>
-    </div>
-    <div class="network-container">
-        <div class="card">
-            <h2>Network Analysis</h2>
-            <p class="good-rssi">Average RSSI: <span id="avgRssi">0</span> dBm</p>
-            <p>PDR: <span id="avgPdr">0</span> %</p>
-            <p>SNR: <span id="avgSnr">0</span> dB</p>
-            <p>Packet Loss: <span id="avgPacketLoss">0</span> %</p>
-            <p>Latency: <span id="avgLatency">0</span> ms</p>
-            <p>Last Network Update: <span id="networkUpdate">--:--:--</span></p>
-        </div>
-    </div>
-
-    <div class="graphs-container">
-        <div class="graph-container">
-            <h3>Temperature Trend</h3>
-
-            <canvas id="tempChart"></canvas>
-        </div>
-        <div class="graph-container">
-            <h3>RSSI Trend</h3>
-            <canvas id="rssiChart"></canvas>
-        </div>
-    </div>
-
-    <hr>
-    <p>
-        ECE Summer Training Project
-        <br>
-        Multi Node LoRa Environmental Monitoring Network with Communication Performance Analysis
-    </p>
-
+    </footer>
+ 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="/static/script.js"></script>
 </body>
-
+ 
 </html>
