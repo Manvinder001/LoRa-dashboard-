@@ -79,8 +79,8 @@ LoRa-dashboard/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
+git clone https://github.com/Ishaan-Gill/fastapi-lora-dashboard.git
+cd dastapi-lora-dashboard
 ```
 
 ### 2. Install dependencies
@@ -89,13 +89,31 @@ cd YOUR_REPOSITORY
 pip install -r requirements.txt
 ```
 
-### 3. Start the server
+### 3. Configure Serial Port  
+
+Open `main.py` and set the correct serial port:
+
+```python 
+SERIAL_PORT = "COM3" 
+BAUD_RATE = 115200 
+``` 
+  
+Examples:  
+* Windows: `COM3`
+* Linux: `/dev/ttyUSB0`
+* Linux: `/dev/ttyACM0` 
+* macOS: `/dev/cu.usbserial-*`  
+     
+If no ESP32 is connected, the dashboard can still run for UI development. 
+
+
+### 4. Start the server
 
 ```bash
 uvicorn main:app --reload
 ```
 
-### 4. Open the dashboard
+### 5. Open the dashboard
 
 ```
 http://127.0.0.1:8000

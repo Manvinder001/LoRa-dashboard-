@@ -4,6 +4,8 @@ from fastapi.templating import Jinja2Templates
 from starlette.websockets import WebSocketDisconnect
 import asyncio
 import serial
+import threading
+import time
 
 app = FastAPI()
 
@@ -61,11 +63,20 @@ async def websocket_endpoint(websocket: WebSocket):
     await websocket.accept()
     try:
         while True:
-            await websocket.send_json(sensor_data)
+            await websocket.send_json({
+                "nodes": sensor_data,
+                "status": get_node_status()
+            })
             await asyncio.sleep(2)
     except (WebSocketDisconnect, Exception):
         print("WebSocket Closed")
 
+
+last_seen = {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0
+}
 
 def update_sensor_data(
     node,
@@ -86,26 +97,53 @@ def update_sensor_data(
     sensor_data[node]["pdr"] = pdr
     sensor_data[node]["packet_loss"] = packet_loss
     sensor_data[node]["latency"] = latency
+    last_seen[node] = time.time()
 
+ser = None
 try:
     ser = serial.Serial("COM3", 115200)
-except:
-    print("EsP32 not connected")
+    print("ESP32 Connected")
+except Exception as e:
+    print("EsP32 not connected", e)
 
 def read_serial():
     while True:
-        line = ser.readline().decode().strip()
-        parts = line.split(",")
-        node = "node" + parts[0]
+        try:
+            line = ser.readline().decode().strip()
+            parts = line.split(",")
 
-        update_sensor_data(
-            node,
-            float(parts[1]),
-            float(parts[2]),
-            float(parts[3]),
-            int(parts[4]),
-            float(parts[5]),
-            float(parts[6]),
-            float(parts[7]),
-            float(parts[8])
-        )
+            if len(parts) != 9:
+                continue
+
+            node = "node" + parts[0]
+
+            if node not in sensor_data:
+                continue
+
+            update_sensor_data(
+                node,
+                float(parts[1]),
+                float(parts[2]),
+                float(parts[3]),
+                int(parts[4]),
+                float(parts[5]),
+                float(parts[6]),
+                float(parts[7]),
+                float(parts[8])
+            )
+        except Exception as e:
+            print("Serial Error:", e)
+
+if ser is not None:
+    serial_thread = threading.Thread(target=read_serial, daemon=True)
+    serial_thread.start()
+
+def get_node_status():
+    status = {}
+
+    for node in last_seen:
+        if time.time() - last_seen[node] <10:
+            status[node] = "ONLINE"
+        else:
+            status[node] = "OFFLINE"
+    return status
