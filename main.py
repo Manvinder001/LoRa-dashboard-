@@ -48,6 +48,22 @@ sensor_data = {
     }
 }
 
+last_seen = {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0
+}
+
+def get_node_status():
+    status = {}
+
+    for node in last_seen:
+        if time.time() - last_seen[node] <10:
+            status[node] = "ONLINE"
+        else:
+            status[node] = "OFFLINE"
+    return status
+
 @app.get("/")
 async def dashboard(request: Request):
     return templates.TemplateResponse(
@@ -71,13 +87,6 @@ async def websocket_endpoint(websocket: WebSocket):
     except (WebSocketDisconnect, Exception):
         print("WebSocket Closed")
 
-
-last_seen = {
-    "node1": 0,
-    "node2": 0,
-    "node3": 0
-}
-
 def update_sensor_data(
     node,
     temp,
@@ -99,14 +108,22 @@ def update_sensor_data(
     sensor_data[node]["latency"] = latency
     last_seen[node] = time.time()
 
-ser = None
-try:
-    ser = serial.Serial("COM3", 115200)
-    print("ESP32 Connected")
-except Exception as e:
-    print("EsP32 not connected", e)
+SERIAL_PORT = "COM3"
+BAUD_RATE = 115200
+
+def connect_serial():
+    while True:
+        try:
+            ser = serial.Serial(SERIAL_PORT, BAUD_RATE)
+            print("ESP32 connected")
+            return ser
+        except serial.SerialException:
+            print("Waiting for ESP32...")
+            time.sleep(2)
 
 def read_serial():
+    global ser
+
     while True:
         try:
             line = ser.readline().decode().strip()
@@ -131,19 +148,21 @@ def read_serial():
                 float(parts[7]),
                 float(parts[8])
             )
+        except serial.SerialException as e:
+            print("ESP32 disconnected:", e)
+            ser.close()
+            ser = connect_serial()
+
         except Exception as e:
             print("Serial Error:", e)
 
-if ser is not None:
-    serial_thread = threading.Thread(target=read_serial, daemon=True)
+# UI DEVELOPMENT MODE: ENABLE_SERIAL = False
+# HARDWARE MODE: ENABLE_SERIAL = True
+ENABLE_SERIAL = True
+
+if ENABLE_SERIAL:
+    serial_thread = threading.Thread(
+        target=read_serial,
+        daemon=True
+    )
     serial_thread.start()
-
-def get_node_status():
-    status = {}
-
-    for node in last_seen:
-        if time.time() - last_seen[node] <10:
-            status[node] = "ONLINE"
-        else:
-            status[node] = "OFFLINE"
-    return status
