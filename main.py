@@ -1,6 +1,8 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, WebSocket
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+import asyncio
+import random
 
 app = FastAPI()
 
@@ -15,6 +17,7 @@ sensor_data = {
         "light": 420,
         "rssi": -72,
         "pdr": 98,
+        "snr": 10,
         "packet_loss": 2,
         "latency": 45
     },
@@ -25,6 +28,7 @@ sensor_data = {
         "light": 510,
         "rssi": -75,
         "pdr": 97,
+        "snr": 10,
         "packet_loss": 3,
         "latency": 50
     },
@@ -35,6 +39,7 @@ sensor_data = {
         "light": 350,
         "rssi": -70,
         "pdr": 99,
+        "snr": 10,
         "packet_loss": 1,
         "latency": 42
     }
@@ -49,3 +54,26 @@ async def dashboard(request: Request):
             "nodes": sensor_data
         }
     )
+
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    await websocket.accept()
+    while True:
+        data ={
+            "node1": {
+                "temp": random.randint(25, 35),
+                "rssi": random.randint(-85, -65)
+            },
+
+            "node2": {
+                "temp": random.randint(25, 35),
+                "rssi": random.randint(-85, -65)
+            },
+
+            "node3": {
+                "temp": random.randint(25, 35),
+                "rssi": random.randint(-85, -65)
+            }
+        }
+        await websocket.send_json(data)
+        await asyncio.sleep(2)
